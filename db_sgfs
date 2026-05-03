@@ -1,0 +1,1669 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 03-05-2026 a las 23:06:04
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `db_sgfs`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `actividades_plan`
+--
+
+CREATE TABLE `actividades_plan` (
+  `id` int(11) NOT NULL,
+  `categoria_id` int(11) NOT NULL,
+  `nombre` varchar(200) NOT NULL,
+  `tipo_valor` enum('texto','numero','porcentaje','si_no','nivel','archivo') NOT NULL DEFAULT 'texto',
+  `ayuda` text DEFAULT NULL,
+  `orden` int(11) NOT NULL DEFAULT 1,
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `creado_en` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `actividades_plan`
+--
+
+INSERT INTO `actividades_plan` (`id`, `categoria_id`, `nombre`, `tipo_valor`, `ayuda`, `orden`, `activo`, `creado_en`) VALUES
+(1, 1, 'Firma Plan Mejoramiento Firmado (S/N)', 'si_no', 'Indique si el plan de mejoramiento está firmado.', 1, 1, '2026-04-13 16:59:27'),
+(2, 1, 'Inglés (nivel)', 'nivel', 'Ej: A1, A2, B1, B2, C1.', 2, 1, '2026-04-13 16:59:27'),
+(3, 1, 'Líderes MediaTic. (Nivel)', 'nivel', 'Indique nivel alcanzado.', 3, 1, '2026-04-13 16:59:27'),
+(4, 1, 'Integración curricular con otros cursos', 'texto', 'Describa la integración realizada.', 4, 1, '2026-04-13 16:59:27'),
+(5, 2, 'Proyecto Integrador (Cuantos entrega)', 'numero', 'Número de entregas realizadas.', 1, 1, '2026-04-13 16:59:27'),
+(6, 2, 'Aula extendida', 'texto', 'Describa acciones de aula extendida.', 2, 1, '2026-04-13 16:59:27'),
+(7, 2, 'Uso de la biblioteca.', 'texto', 'Describa evidencias/uso.', 3, 1, '2026-04-13 16:59:27'),
+(8, 3, 'Entrega de Documentos', 'texto', 'Detalle documentos entregados / estado.', 1, 1, '2026-04-13 16:59:27'),
+(9, 3, 'Internacionalización', 'texto', 'Acciones/participaciones.', 2, 1, '2026-04-13 16:59:27'),
+(10, 3, 'Informe de Gestión', 'texto', 'Estado del informe de gestión.', 3, 1, '2026-04-13 16:59:27'),
+(11, 4, 'Extensión', 'texto', 'Acciones de extensión realizadas.', 1, 1, '2026-04-13 16:59:27'),
+(12, 4, 'Investigación', 'texto', 'Productos/avances de investigación.', 2, 1, '2026-04-13 16:59:27');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `actividad_adicional`
+--
+
+CREATE TABLE `actividad_adicional` (
+  `id_adicional` int(11) NOT NULL,
+  `id_plan` int(11) DEFAULT NULL,
+  `actividad` varchar(255) DEFAULT NULL,
+  `descripcion` text DEFAULT NULL,
+  `tiempo` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `actividad_adicional`
+--
+
+INSERT INTO `actividad_adicional` (`id_adicional`, `id_plan`, `actividad`, `descripcion`, `tiempo`) VALUES
+(1, 1, 'adicional', 'descripcion', 'Jun');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `asistencia_registro`
+--
+
+CREATE TABLE `asistencia_registro` (
+  `id` int(11) NOT NULL,
+  `id_reunion` int(11) DEFAULT NULL,
+  `cedula_estudiante` varchar(20) DEFAULT NULL,
+  `asistio` varchar(20) DEFAULT NULL,
+  `practica_id` int(11) DEFAULT NULL,
+  `semana_id` int(11) DEFAULT NULL,
+  `estado` enum('borrador','enviado','firmado_empresarial','firmado_completo') DEFAULT 'borrador',
+  `actividades` text DEFAULT NULL,
+  `horas_cumplidas` decimal(10,0) DEFAULT NULL,
+  `enviado_en` datetime DEFAULT NULL,
+  `creado_por_usuario_id` int(11) DEFAULT NULL,
+  `creado_en` datetime DEFAULT current_timestamp(),
+  `actualizado_en` datetime DEFAULT NULL,
+  `firmado_tutor_empresarial` tinyint(1) NOT NULL DEFAULT 0,
+  `firmado_empresarial_en` datetime DEFAULT NULL,
+  `firmado_empresarial_por_usuario_id` int(11) DEFAULT NULL,
+  `firmado_tutor_academico` tinyint(1) NOT NULL DEFAULT 0,
+  `firmado_academico_en` datetime DEFAULT NULL,
+  `firmado_academico_por_usuario_id` int(11) DEFAULT NULL,
+  `fecha_revision` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `asistencia_registro`
+--
+
+INSERT INTO `asistencia_registro` (`id`, `id_reunion`, `cedula_estudiante`, `asistio`, `practica_id`, `semana_id`, `estado`, `actividades`, `horas_cumplidas`, `enviado_en`, `creado_por_usuario_id`, `creado_en`, `actualizado_en`, `firmado_tutor_empresarial`, `firmado_empresarial_en`, `firmado_empresarial_por_usuario_id`, `firmado_tutor_academico`, `firmado_academico_en`, `firmado_academico_por_usuario_id`, `fecha_revision`) VALUES
+(1, 1, '10001', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-13 16:59:25', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(2, 1, '10002', '0', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-13 16:59:25', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(3, 2, '10001', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-13 16:59:25', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(4, 2, '10002', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-13 16:59:25', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(5, 3, '10001', '0', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-13 12:21:20', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(6, 3, '10002', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-13 12:21:20', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(7, 4, '10001', '0', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 07:25:04', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(8, 4, '10002', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 07:25:04', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(9, 5, '10001', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 07:35:37', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(10, 5, '10002', '0', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 07:35:37', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(11, 7, '10001', '0', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 10:17:32', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(12, 7, '10002', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 10:17:32', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(13, 9, '10001', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 12:43:37', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(14, 9, '1093294421', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 12:43:37', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(15, 9, '10002', '0', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 12:43:37', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(16, 10, '10001', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 14:21:15', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(17, 10, '1093294421', '1', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 14:21:15', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL),
+(18, 10, '10002', '0', NULL, NULL, 'borrador', NULL, NULL, NULL, NULL, '2026-04-19 14:21:15', NULL, 0, NULL, NULL, 0, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `categorias_plan`
+--
+
+CREATE TABLE `categorias_plan` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(120) NOT NULL,
+  `orden` int(11) NOT NULL DEFAULT 1,
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `creado_en` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `categorias_plan`
+--
+
+INSERT INTO `categorias_plan` (`id`, `nombre`, `orden`, `activo`, `creado_en`) VALUES
+(1, 'Formación', 1, 1, '2026-04-13 16:59:27'),
+(2, 'Actividades Académicas', 2, 1, '2026-04-13 16:59:27'),
+(3, 'Gestión Académica', 3, 1, '2026-04-13 16:59:27'),
+(4, 'Investigación y Extensión', 4, 1, '2026-04-13 16:59:27'),
+(5, 'Evaluación / Cierre', 5, 1, '2026-04-13 16:59:27');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `director_programa_programa`
+--
+
+CREATE TABLE `director_programa_programa` (
+  `id` int(11) NOT NULL,
+  `director_usuario_id` int(11) NOT NULL,
+  `programa_id` int(11) NOT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `creado_en` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `docente`
+--
+
+CREATE TABLE `docente` (
+  `id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `cedula` int(11) DEFAULT NULL,
+  `programa_id` int(11) NOT NULL,
+  `tipo_contrato` varchar(60) DEFAULT NULL,
+  `telefono` varchar(20) DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `creado_en` timestamp NOT NULL DEFAULT current_timestamp(),
+  `actualizado_en` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `docente`
+--
+
+INSERT INTO `docente` (`id`, `usuario_id`, `cedula`, `programa_id`, `tipo_contrato`, `telefono`, `activo`, `creado_en`, `actualizado_en`) VALUES
+(28, 1, NULL, 1, NULL, '3223196103', 1, '2026-05-01 22:56:23', NULL),
+(29, 8, NULL, 1, NULL, '3138630022', 1, '2026-05-01 22:56:23', NULL),
+(30, 9, NULL, 1, NULL, '3014484254', 1, '2026-05-01 22:56:23', NULL),
+(31, 10, NULL, 1, NULL, '3002137143', 1, '2026-05-01 22:56:23', NULL),
+(32, 11, NULL, 1, NULL, '3156347798', 1, '2026-05-01 22:56:23', NULL),
+(33, 12, NULL, 1, NULL, '3104825604', 1, '2026-05-01 22:56:23', NULL),
+(34, 13, NULL, 5, NULL, '3164368024', 1, '2026-05-01 22:56:23', NULL),
+(35, 14, NULL, 5, NULL, '3102317174', 1, '2026-05-01 22:56:23', NULL),
+(36, 15, NULL, 5, NULL, '3138867398', 1, '2026-05-01 22:56:23', NULL),
+(37, 16, NULL, 6, NULL, '3143186033', 1, '2026-05-01 22:56:23', NULL),
+(38, 17, NULL, 7, NULL, '3133737442', 1, '2026-05-01 22:56:23', NULL),
+(39, 18, NULL, 8, NULL, '3106661861', 1, '2026-05-01 22:56:23', NULL),
+(40, 19, NULL, 9, NULL, '3123926153', 1, '2026-05-01 22:56:23', NULL),
+(41, 20, NULL, 9, NULL, '3162714760', 1, '2026-05-01 22:56:23', NULL),
+(42, 21, NULL, 2, NULL, '3003454836', 1, '2026-05-01 22:56:23', NULL),
+(43, 22, NULL, 2, NULL, '3143701358', 1, '2026-05-01 22:56:23', NULL),
+(44, 23, NULL, 2, NULL, '3012777801', 1, '2026-05-01 22:56:23', NULL),
+(45, 24, NULL, 10, NULL, '3016842784', 1, '2026-05-01 22:56:23', NULL),
+(46, 25, NULL, 3, NULL, '3202533808', 1, '2026-05-01 22:56:23', NULL),
+(47, 26, NULL, 11, NULL, '3172776592', 1, '2026-05-01 22:56:23', NULL),
+(48, 27, NULL, 12, NULL, '3154875547', 1, '2026-05-01 22:56:23', NULL),
+(49, 32, NULL, 4, NULL, '3209643033', 1, '2026-05-01 22:56:23', NULL),
+(50, 33, NULL, 1, NULL, '3017444336', 1, '2026-05-01 22:56:23', NULL),
+(55, 34, NULL, 4, NULL, '3013528922', 1, '2026-05-01 23:02:51', NULL),
+(56, 35, NULL, 4, NULL, '3153166303', 1, '2026-05-01 23:02:51', NULL),
+(57, 36, NULL, 4, NULL, '3209643033', 1, '2026-05-01 23:02:51', NULL),
+(58, 37, NULL, 1, NULL, '3017444336', 1, '2026-05-01 23:02:51', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `empresa`
+--
+
+CREATE TABLE `empresa` (
+  `nit` varchar(20) NOT NULL,
+  `nombre` varchar(120) NOT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `encuentro`
+--
+
+CREATE TABLE `encuentro` (
+  `id` int(11) NOT NULL,
+  `id_semillero` int(11) DEFAULT NULL,
+  `id_periodo` int(11) DEFAULT NULL,
+  `semana_id` int(11) DEFAULT NULL,
+  `numero_encuentro` tinyint(4) DEFAULT NULL,
+  `fecha` date DEFAULT NULL,
+  `hora_inicio` time DEFAULT NULL,
+  `hora_final` time DEFAULT NULL,
+  `nota_encuentro` decimal(5,2) DEFAULT NULL,
+  `actividades` text DEFAULT NULL,
+  `conclusiones` text DEFAULT NULL,
+  `firmado_estudiante` tinyint(1) NOT NULL DEFAULT 0,
+  `firmado_en` datetime DEFAULT NULL,
+  `firmado_por_usuario_id` int(11) DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `encuentro`
+--
+
+INSERT INTO `encuentro` (`id`, `id_semillero`, `id_periodo`, `semana_id`, `numero_encuentro`, `fecha`, `hora_inicio`, `hora_final`, `nota_encuentro`, `actividades`, `conclusiones`, `firmado_estudiante`, `firmado_en`, `firmado_por_usuario_id`, `activo`) VALUES
+(1, 1, 1, NULL, NULL, '2026-04-04', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, 0),
+(2, 1, 1, NULL, NULL, '2026-04-03', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, 0),
+(3, 1, 1, NULL, NULL, '2026-04-13', '00:00:00', '00:00:00', NULL, NULL, NULL, 0, NULL, NULL, 1),
+(4, 1, 1, NULL, NULL, '2026-04-19', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, 0),
+(5, 1, 1, NULL, NULL, '2026-04-21', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, 0),
+(6, 1, 2, NULL, NULL, '2026-04-23', '06:00:00', '08:00:00', NULL, 'Maraton de Programacion', NULL, 0, NULL, NULL, 0),
+(7, 1, 2, NULL, NULL, '2026-04-22', '06:00:00', '10:15:00', NULL, 'Maraton de Programacion 2', NULL, 0, NULL, NULL, 1),
+(8, 1, 2, NULL, NULL, '2026-04-19', '06:00:00', '08:00:00', NULL, NULL, NULL, 0, NULL, NULL, 0),
+(9, 1, 2, NULL, NULL, '2026-04-19', '06:00:00', '08:00:00', NULL, 'Red Colsid', NULL, 0, NULL, NULL, 1),
+(10, 1, 2, NULL, NULL, '2026-04-25', '06:00:00', '08:00:00', NULL, 'Red Colsid1', NULL, 0, NULL, NULL, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `estudiante`
+--
+
+CREATE TABLE `estudiante` (
+  `cedula` varchar(20) NOT NULL,
+  `nombres` varchar(100) NOT NULL,
+  `apellidos` varchar(100) NOT NULL,
+  `correo` varchar(150) DEFAULT NULL,
+  `telefono` varchar(20) DEFAULT NULL,
+  `programa_id` int(11) DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `estudiante`
+--
+
+INSERT INTO `estudiante` (`cedula`, `nombres`, `apellidos`, `correo`, `telefono`, `programa_id`, `activo`) VALUES
+('10001', 'Jose freddyy', 'Bautista Baez', 'erika@correo.com', NULL, 1, 1),
+('10002', 'Dily Grace', 'Molina Becerra', 'dily@correo.com', NULL, 1, 1),
+('1000435578', 'Luisa', 'Hernández Rincón', 'luisa.hernández43@unisimon.edu.co', '3167187530', 1, 1),
+('1000791358', 'Oscar', 'Romero Ospina', 'oscar.romero55@unisimon.edu.co', '3140079111', 4, 1),
+('1001250299', 'Fernanda', 'Morales Ruiz', 'fernanda.morales68@unisimon.edu.co', '3183370583', 2, 1),
+('1001646234', 'Natalia', 'Ramos Sánchez', 'natalia.ramos83@unisimon.edu.co', '3138163378', 8, 1),
+('1003999315', 'Oscar', 'Vargas Díaz', 'oscar.vargas21@unisimon.edu.co', '3129345092', 1, 1),
+('1004968688', 'Mónica', 'González Ospina', 'mónica.gonzález26@unisimon.edu.co', '3167416376', 12, 1),
+('1005350023', 'Fernanda', 'López Peña', 'fernanda.lópez65@unisimon.edu.co', '3198587474', 10, 1),
+('1006109013', 'Ricardo', 'González Acosta', 'ricardo.gonzález16@unisimon.edu.co', '3174270583', 8, 1),
+('1006150444', 'Sara', 'Pérez Ruiz', 'sara.pérez94@unisimon.edu.co', '3130587988', 1, 1),
+('1006818112', 'Juliana', 'Ramos Acosta', 'juliana.ramos21@unisimon.edu.co', '3185132217', 2, 1),
+('1006990811', 'Esteban', 'García Mora', 'esteban.garcía54@unisimon.edu.co', '3130094589', 5, 1),
+('1007869910', 'Diana', 'Pérez Bernal', 'diana.pérez31@unisimon.edu.co', '3150864911', 1, 1),
+('1008004482', 'Felipe', 'González Ruiz', 'felipe.gonzález31@unisimon.edu.co', '3141286958', 9, 1),
+('1009553585', 'Miguel', 'Flores Rincón', 'miguel.flores97@unisimon.edu.co', '3131329612', 9, 1),
+('1010117988', 'Felipe', 'Castro Herrera', 'felipe.castro66@unisimon.edu.co', '3173863413', 1, 1),
+('1010576383', 'Ana', 'Rodríguez Bernal', 'ana.rodríguez80@unisimon.edu.co', '3139349722', 1, 1),
+('1011267237', 'Sara', 'Mendoza Cruz', 'sara.mendoza92@unisimon.edu.co', '3157527432', 5, 1),
+('1011496211', 'David', 'Mendoza Ruiz', 'david.mendoza72@unisimon.edu.co', '3109289546', 1, 1),
+('1012257687', 'Valeria', 'Torres Cruz', 'valeria.torres39@unisimon.edu.co', '3190502794', 10, 1),
+('1014366125', 'Luis', 'Torres Sánchez', 'luis.torres80@unisimon.edu.co', '3120863865', 2, 1),
+('1015405014', 'Sara', 'Pérez Pinzón', 'sara.pérez79@unisimon.edu.co', '3130173413', 9, 1),
+('1016240908', 'Fernanda', 'Gutiérrez Rincón', 'fernanda.gutiérrez41@unisimon.edu.co', '3130158366', 1, 1),
+('1016288475', 'María', 'Reyes Herrera', 'maría.reyes68@unisimon.edu.co', '3117896471', 4, 1),
+('1018728463', 'Felipe', 'Ramírez Herrera', 'felipe.ramírez23@unisimon.edu.co', '3190825067', 1, 1),
+('1019413516', 'Daniela', 'Castro Mora', 'daniela.castro59@unisimon.edu.co', '3125583290', 12, 1),
+('1020514014', 'Valentina', 'Martínez Sánchez', 'valentina.martínez90@unisimon.edu.co', '3121472420', 1, 1),
+('1021367172', 'Luisa', 'Ramírez Acosta', 'luisa.ramírez99@unisimon.edu.co', '3114508349', 4, 1),
+('1022520277', 'Camilo', 'Torres Nieto', 'camilo.torres87@unisimon.edu.co', '3181503378', 5, 1),
+('1023513701', 'Felipe', 'Mendoza Díaz', 'felipe.mendoza70@unisimon.edu.co', '3169654147', 10, 1),
+('1023607110', 'Juan', 'Vargas Herrera', 'juan.vargas99@unisimon.edu.co', '3169519112', 4, 1),
+('1023966966', 'Laura', 'Rodríguez Acosta', 'laura.rodríguez84@unisimon.edu.co', '3135630292', 4, 1),
+('1024744872', 'Diana', 'Castro Pinto', 'diana.castro16@unisimon.edu.co', '3133887075', 8, 1),
+('1024941004', 'Andrés', 'Gutiérrez Ruiz', 'andrés.gutiérrez18@unisimon.edu.co', '3179864260', 2, 1),
+('1025643159', 'Ana', 'García Cárdenas', 'ana.garcía20@unisimon.edu.co', '3132394260', 6, 1),
+('1025748341', 'Claudia', 'Reyes Molina', 'claudia.reyes63@unisimon.edu.co', '3189245317', 4, 1),
+('1026757737', 'Andrés', 'García Herrera', 'andrés.garcía12@unisimon.edu.co', '3183394260', 5, 1),
+('1026786211', 'María', 'Ramos Herrera', 'maría.ramos68@unisimon.edu.co', '3146930359', 4, 1),
+('1027326368', 'Valeria', 'Pérez Pinto', 'valeria.pérez97@unisimon.edu.co', '3185125977', 2, 1),
+('1028119557', 'Sofía', 'Jiménez Nieto', 'sofía.jiménez95@unisimon.edu.co', '3135833156', 1, 1),
+('1029042654', 'Ricardo', 'Hernández Medina', 'ricardo.hernández71@unisimon.edu.co', '3137111151', 7, 1),
+('1029219319', 'Natalia', 'Pérez Suárez', 'natalia.pérez17@unisimon.edu.co', '3177736262', 1, 1),
+('1029436733', 'Sara', 'Romero Nieto', 'sara.romero27@unisimon.edu.co', '3168387461', 1, 1),
+('1030150759', 'Valentina', 'Ramírez Suárez', 'valentina.ramírez35@unisimon.edu.co', '3119777514', 4, 1),
+('1030158811', 'Ricardo', 'Vargas Ruiz', 'ricardo.vargas24@unisimon.edu.co', '3161934487', 11, 1),
+('1030532273', 'Andrea', 'Pérez Suárez', 'andrea.pérez56@unisimon.edu.co', '3124084236', 7, 1),
+('1030728046', 'Carlos', 'López Díaz', 'carlos.lópez18@unisimon.edu.co', '3104216175', 1, 1),
+('1031726318', 'Ricardo', 'García Ruiz', 'ricardo.garcía31@unisimon.edu.co', '3154547971', 1, 1),
+('1032117961', 'Andrea', 'García Peña', 'andrea.garcía30@unisimon.edu.co', '3141708177', 11, 1),
+('1032614537', 'Oscar', 'Mendoza Ospina', 'oscar.mendoza70@unisimon.edu.co', '3154634663', 1, 1),
+('1033876400', 'Camilo', 'López Pinto', 'camilo.lópez51@unisimon.edu.co', '3115558733', 3, 1),
+('1034188276', 'Nicolás', 'Mendoza Medina', 'nicolás.mendoza15@unisimon.edu.co', '3195131550', 4, 1),
+('1034917589', 'Camilo', 'Hernández Díaz', 'camilo.hernández58@unisimon.edu.co', '3143936531', 5, 1),
+('1035575298', 'Esteban', 'Reyes Ortega', 'esteban.reyes77@unisimon.edu.co', '3181415657', 1, 1),
+('1035650176', 'Isabella', 'Morales Herrera', 'isabella.morales60@unisimon.edu.co', '3117566185', 2, 1),
+('1035935572', 'Andrés', 'Morales Bernal', 'andrés.morales18@unisimon.edu.co', '3128317637', 1, 1),
+('1036023439', 'Fernanda', 'Vargas Vega', 'fernanda.vargas51@unisimon.edu.co', '3132949803', 5, 1),
+('1036468984', 'Valentina', 'Flores Herrera', 'valentina.flores52@unisimon.edu.co', '3142910691', 4, 1),
+('1037338124', 'Daniela', 'Castro Vega', 'daniela.castro10@unisimon.edu.co', '3121429110', 1, 1),
+('1037535126', 'Santiago', 'Torres Pinto', 'santiago.torres86@unisimon.edu.co', '3194111289', 6, 1),
+('1038250360', 'Valentina', 'Ramírez Nieto', 'valentina.ramírez30@unisimon.edu.co', '3158812137', 2, 1),
+('1038285503', 'Nicolás', 'Torres Rincón', 'nicolás.torres64@unisimon.edu.co', '3193494928', 1, 1),
+('1038658617', 'Felipe', 'Reyes Molina', 'felipe.reyes66@unisimon.edu.co', '3193717532', 11, 1),
+('1038683937', 'Alejandro', 'Vargas Ospina', 'alejandro.vargas94@unisimon.edu.co', '3153747791', 3, 1),
+('1040780112', 'Luis', 'González Vega', 'luis.gonzález20@unisimon.edu.co', '3133311626', 8, 1),
+('1041373735', 'Sebastián', 'González Díaz', 'sebastián.gonzález56@unisimon.edu.co', '3105354599', 2, 1),
+('1042587010', 'Juliana', 'Reyes Peña', 'juliana.reyes66@unisimon.edu.co', '3182228802', 4, 1),
+('1042704903', 'Daniela', 'Vargas Díaz', 'daniela.vargas70@unisimon.edu.co', '3194654083', 12, 1),
+('1043622663', 'Alejandra', 'García Ospina', 'alejandra.garcía33@unisimon.edu.co', '3165437844', 6, 1),
+('1044410148', 'Daniel', 'Vargas Pinzón', 'daniel.vargas79@unisimon.edu.co', '3162535301', 4, 1),
+('1044735895', 'Esteban', 'Jiménez Pinzón', 'esteban.jiménez51@unisimon.edu.co', '3189943797', 10, 1),
+('1044769200', 'Paola', 'Martínez Cruz', 'paola.martínez26@unisimon.edu.co', '3185511909', 2, 1),
+('1045176955', 'Paola', 'González Medina', 'paola.gonzález23@unisimon.edu.co', '3112448136', 1, 1),
+('1045617282', 'Daniel', 'Torres Pinzón', 'daniel.torres74@unisimon.edu.co', '3135859307', 12, 1),
+('1046321751', 'Camilo', 'Reyes Ospina', 'camilo.reyes52@unisimon.edu.co', '3174077101', 12, 1),
+('1046397338', 'Juan', 'Silva Pinzón', 'juan.silva50@unisimon.edu.co', '3158571795', 4, 1),
+('1047130035', 'Paola', 'López Acosta', 'paola.lópez92@unisimon.edu.co', '3168371272', 4, 1),
+('1047553014', 'Juan', 'Rodríguez Pinzón', 'juan.rodríguez64@unisimon.edu.co', '3155177213', 1, 1),
+('1048612055', 'Diana', 'Rodríguez Pinzón', 'diana.rodríguez91@unisimon.edu.co', '3161705170', 5, 1),
+('1048718453', 'Diana', 'García Sánchez', 'diana.garcía49@unisimon.edu.co', '3132138745', 1, 1),
+('1050885459', 'Camilo', 'Morales Pinto', 'camilo.morales45@unisimon.edu.co', '3156581473', 5, 1),
+('1051019678', 'Valentina', 'Ramírez Sánchez', 'valentina.ramírez45@unisimon.edu.co', '3160855700', 1, 1),
+('1051220073', 'Valeria', 'López Bernal', 'valeria.lópez86@unisimon.edu.co', '3162820592', 1, 1),
+('1051410126', 'Luis', 'González Herrera', 'luis.gonzález98@unisimon.edu.co', '3120509175', 4, 1),
+('1052191530', 'Luisa', 'Ramos Cruz', 'luisa.ramos53@unisimon.edu.co', '3189774697', 5, 1),
+('1052274692', 'María', 'Pérez Pinzón', 'maría.pérez84@unisimon.edu.co', '3193351515', 4, 1),
+('1054038913', 'María', 'Rodríguez Díaz', 'maría.rodríguez53@unisimon.edu.co', '3114665841', 1, 1),
+('1054277800', 'Daniel', 'Flores Herrera', 'daniel.flores98@unisimon.edu.co', '3132655866', 7, 1),
+('1054502486', 'Pablo', 'Mendoza Suárez', 'pablo.mendoza80@unisimon.edu.co', '3100054484', 4, 1),
+('1055337219', 'David', 'Hernández Ortega', 'david.hernández13@unisimon.edu.co', '3124073380', 4, 1),
+('1057556566', 'Fernanda', 'Flores Vega', 'fernanda.flores49@unisimon.edu.co', '3176320155', 9, 1),
+('1058503492', 'Paola', 'Hernández Vega', 'paola.hernández91@unisimon.edu.co', '3165998319', 10, 1),
+('1060211891', 'Jorge', 'Pérez Mora', 'jorge.pérez27@unisimon.edu.co', '3156623995', 1, 1),
+('1062005415', 'Juliana', 'García Mora', 'juliana.garcía62@unisimon.edu.co', '3107275149', 3, 1),
+('1063070585', 'Sebastián', 'Castro Peña', 'sebastián.castro47@unisimon.edu.co', '3104380847', 9, 1),
+('1063993471', 'María', 'Martínez Vega', 'maría.martínez74@unisimon.edu.co', '3171286543', 2, 1),
+('1065041510', 'Daniela', 'Torres Cárdenas', 'daniela.torres90@unisimon.edu.co', '3132111036', 4, 1),
+('1066001106', 'Andrea', 'López Bernal', 'andrea.lópez19@unisimon.edu.co', '3177446468', 8, 1),
+('1066354180', 'Sara', 'Pérez Bernal', 'sara.pérez61@unisimon.edu.co', '3132747037', 4, 1),
+('1066906611', 'Julián', 'Jiménez Peña', 'julián.jiménez90@unisimon.edu.co', '3159329732', 3, 1),
+('1067898694', 'Daniel', 'Reyes Medina', 'daniel.reyes43@unisimon.edu.co', '3117778019', 2, 1),
+('1068299645', 'Luis', 'Ramos Suárez', 'luis.ramos44@unisimon.edu.co', '3155766169', 11, 1),
+('1069182797', 'Sofía', 'López Suárez', 'sofía.lópez94@unisimon.edu.co', '3184951883', 4, 1),
+('1072340307', 'Natalia', 'Ramírez Mora', 'natalia.ramírez43@unisimon.edu.co', '3178461803', 1, 1),
+('1072394227', 'Luis', 'Jiménez Ortega', 'luis.jiménez77@unisimon.edu.co', '3100076758', 1, 1),
+('1073227889', 'Juan', 'López Molina', 'juan.lópez14@unisimon.edu.co', '3149555330', 2, 1),
+('1074087145', 'Sergio', 'Ramírez Ortega', 'sergio.ramírez19@unisimon.edu.co', '3121009452', 9, 1),
+('1074285882', 'Sara', 'Jiménez Ospina', 'sara.jiménez77@unisimon.edu.co', '3146138336', 7, 1),
+('1074346088', 'Alejandro', 'García Vega', 'alejandro.garcía39@unisimon.edu.co', '3178979095', 1, 1),
+('1075146293', 'David', 'Rodríguez Nieto', 'david.rodríguez62@unisimon.edu.co', '3183303777', 4, 1),
+('1075329037', 'Julián', 'Silva Cruz', 'julián.silva35@unisimon.edu.co', '3196102525', 1, 1),
+('1075958181', 'Miguel', 'Silva Sánchez', 'miguel.silva15@unisimon.edu.co', '3146600900', 5, 1),
+('1076460539', 'David', 'Romero Sánchez', 'david.romero41@unisimon.edu.co', '3177701200', 2, 1),
+('1076483924', 'Fernanda', 'Ramírez Rincón', 'fernanda.ramírez88@unisimon.edu.co', '3189682738', 6, 1),
+('1077669750', 'Sergio', 'Flores Sánchez', 'sergio.flores13@unisimon.edu.co', '3141870192', 5, 1),
+('1077835998', 'Miguel', 'Flores Vega', 'miguel.flores94@unisimon.edu.co', '3165718414', 12, 1),
+('1077844239', 'Claudia', 'Pérez Pinzón', 'claudia.pérez87@unisimon.edu.co', '3187873101', 4, 1),
+('1079470029', 'Mónica', 'Pérez Ruiz', 'mónica.pérez98@unisimon.edu.co', '3184187049', 5, 1),
+('1080010790', 'Ricardo', 'Vargas Peña', 'ricardo.vargas89@unisimon.edu.co', '3130291214', 8, 1),
+('1080967191', 'Luisa', 'Reyes Mora', 'luisa.reyes38@unisimon.edu.co', '3165529051', 4, 1),
+('1081030736', 'Andrea', 'Jiménez Nieto', 'andrea.jiménez43@unisimon.edu.co', '3105831819', 1, 1),
+('1082043803', 'Andrés', 'Ramírez Ospina', 'andrés.ramírez19@unisimon.edu.co', '3161124923', 4, 1),
+('1083517915', 'Sofía', 'Castro Molina', 'sofía.castro78@unisimon.edu.co', '3103619375', 5, 1),
+('1083638503', 'Luisa', 'López Pinto', 'luisa.lópez50@unisimon.edu.co', '3189038359', 4, 1),
+('1083955206', 'Pablo', 'Rodríguez Medina', 'pablo.rodríguez37@unisimon.edu.co', '3135520201', 9, 1),
+('1085758349', 'Julián', 'Rodríguez Suárez', 'julián.rodríguez74@unisimon.edu.co', '3181734598', 1, 1),
+('1086028436', 'Juan', 'Reyes Acosta', 'juan.reyes53@unisimon.edu.co', '3114972279', 1, 1),
+('1086282117', 'Isabella', 'Ramos Bernal', 'isabella.ramos68@unisimon.edu.co', '3119175900', 1, 1),
+('1086691619', 'Ana', 'Ramírez Ospina', 'ana.ramírez72@unisimon.edu.co', '3160152969', 7, 1),
+('1086911784', 'Carolina', 'López Cárdenas', 'carolina.lópez53@unisimon.edu.co', '3101698142', 5, 1),
+('1087302916', 'Sebastián', 'Hernández Cárdenas', 'sebastián.hernández44@unisimon.edu.co', '3182666356', 5, 1),
+('1088231132', 'Pablo', 'López Pinzón', 'pablo.lópez84@unisimon.edu.co', '3175863473', 2, 1),
+('1088588154', 'Daniela', 'Ramírez Cruz', 'daniela.ramírez34@unisimon.edu.co', '3153481198', 4, 1),
+('1089508850', 'Miguel', 'Gutiérrez Suárez', 'miguel.gutiérrez62@unisimon.edu.co', '3143779528', 4, 1),
+('1089639081', 'Valeria', 'Gutiérrez Cruz', 'valeria.gutiérrez80@unisimon.edu.co', '3140181935', 2, 1),
+('1089788677', 'Julián', 'Ramírez Acosta', 'julián.ramírez72@unisimon.edu.co', '3128754377', 1, 1),
+('1089853245', 'David', 'González Ospina', 'david.gonzález24@unisimon.edu.co', '3175694715', 5, 1),
+('1090681152', 'Fernanda', 'Castro Rincón', 'fernanda.castro37@unisimon.edu.co', '3168608612', 4, 1),
+('1091887369', 'Paola', 'Reyes Herrera', 'paola.reyes51@unisimon.edu.co', '3107507864', 1, 1),
+('1092188405', 'Laura', 'Gutiérrez Mora', 'laura.gutiérrez95@unisimon.edu.co', '3126445607', 4, 1),
+('1093294421', 'Emely Yanieth', 'Lozano', 'lozanoemely632@gmail.com', '3209225480', 2, 1),
+('1093616654', 'Fernanda', 'Morales Medina', 'fernanda.morales40@unisimon.edu.co', '3176745380', 12, 1),
+('1093916665', 'Andrea', 'Castro Suárez', 'andrea.castro61@unisimon.edu.co', '3136540265', 10, 1),
+('1094335593', 'Ana', 'Morales Nieto', 'ana.morales68@unisimon.edu.co', '3136361787', 7, 1),
+('1094713081', 'Sofía', 'Castro Mora', 'sofía.castro64@unisimon.edu.co', '3175283645', 2, 1),
+('1095690391', 'Isabella', 'Reyes Medina', 'isabella.reyes49@unisimon.edu.co', '3153551839', 1, 1),
+('1096809144', 'Paola', 'Ramírez Sánchez', 'paola.ramírez34@unisimon.edu.co', '3142352128', 7, 1),
+('1097861742', 'Pablo', 'Hernández Mora', 'pablo.hernández41@unisimon.edu.co', '3121931511', 1, 1),
+('1099811743', 'Ana', 'Castro Ortega', 'ana.castro70@unisimon.edu.co', '3160407340', 4, 1),
+('1234567', 'kjll', 'nknkk', 'lozanoemely632@gmail.com', '12345678', 3, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `evidencia`
+--
+
+CREATE TABLE `evidencia` (
+  `id` int(11) NOT NULL,
+  `id_informe` int(11) DEFAULT NULL,
+  `descripcion` varchar(255) DEFAULT NULL,
+  `url` varchar(500) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `evidencia`
+--
+
+INSERT INTO `evidencia` (`id`, `id_informe`, `descripcion`, `url`) VALUES
+(1, 1, '', 'uploads/evidencias/ev_69d1c65640877.jpg'),
+(2, 1, '', 'uploads/evidencias/ev_69d1c6564152e.png'),
+(3, 1, '', 'uploads/evidencias/ev_69e6215d57621.png');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `grupo_investigacion`
+--
+
+CREATE TABLE `grupo_investigacion` (
+  `id_grupo` int(11) NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `lider_grupo` varchar(150) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `grupo_investigacion`
+--
+
+INSERT INTO `grupo_investigacion` (`id_grupo`, `nombre`, `lider_grupo`) VALUES
+(1, 'Desarrollo humano, educación y procesos sociales - ALEF', 'Por asignar');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `informe_componente`
+--
+
+CREATE TABLE `informe_componente` (
+  `id_componente` int(11) NOT NULL,
+  `id_informe` int(11) DEFAULT NULL,
+  `componente` text NOT NULL,
+  `meta` text DEFAULT NULL,
+  `actividades` text DEFAULT NULL,
+  `indicador_operativo` varchar(255) DEFAULT NULL,
+  `descripcion` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `informe_componente`
+--
+
+INSERT INTO `informe_componente` (`id_componente`, `id_informe`, `componente`, `meta`, `actividades`, `indicador_operativo`, `descripcion`) VALUES
+(10, 3, 'FORMACION', 'meta', 'actividades', 'indicador', 'logros'),
+(11, 1, 'FORMACION', 'META', 'ACTIVIDADD', 'INDICADOR', 'DESCRIPCION');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `informe_estudiante`
+--
+
+CREATE TABLE `informe_estudiante` (
+  `id` int(11) NOT NULL,
+  `id_informe` int(11) NOT NULL,
+  `cedula` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `informe_estudiante`
+--
+
+INSERT INTO `informe_estudiante` (`id`, `id_informe`, `cedula`) VALUES
+(3, 1, '10001'),
+(4, 1, '10002');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `informe_final`
+--
+
+CREATE TABLE `informe_final` (
+  `id_informe` int(11) NOT NULL,
+  `id_semillero` int(11) DEFAULT NULL,
+  `id_periodo` int(11) DEFAULT NULL,
+  `id_programa` int(11) DEFAULT NULL,
+  `id_grupo` int(11) DEFAULT NULL,
+  `proyecto` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `informe_final`
+--
+
+INSERT INTO `informe_final` (`id_informe`, `id_semillero`, `id_periodo`, `id_programa`, `id_grupo`, `proyecto`) VALUES
+(1, 1, 1, 1, 1, 'PROYECTOS'),
+(3, 1, 2, 1, 1, 'PROYECTOS');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `periodo`
+--
+
+CREATE TABLE `periodo` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(20) NOT NULL,
+  `fecha_inicio` date DEFAULT NULL,
+  `fecha_fin` date DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `periodo`
+--
+
+INSERT INTO `periodo` (`id`, `nombre`, `fecha_inicio`, `fecha_fin`, `activo`) VALUES
+(1, '2025-1', '2025-02-01', '2025-06-15', 1),
+(2, '2026-1', '2026-02-15', '2026-05-30', 1),
+(3, '2025-2', '2025-08-05', '2025-11-15', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `planes_trabajo_docente`
+--
+
+CREATE TABLE `planes_trabajo_docente` (
+  `id` int(11) NOT NULL,
+  `docente_id` int(11) NOT NULL,
+  `periodo_id` int(11) NOT NULL,
+  `estado` enum('borrador','en_progreso','en_revision','finalizado') NOT NULL DEFAULT 'borrador',
+  `creado_por_usuario_id` int(11) NOT NULL,
+  `observaciones_director` text DEFAULT NULL,
+  `creado_en` timestamp NOT NULL DEFAULT current_timestamp(),
+  `actualizado_en` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `plan_actividad`
+--
+
+CREATE TABLE `plan_actividad` (
+  `id_actividad` int(11) NOT NULL,
+  `id_plan` int(11) DEFAULT NULL,
+  `meta` text DEFAULT NULL,
+  `actividad` varchar(255) DEFAULT NULL,
+  `tiempo` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `plan_actividad`
+--
+
+INSERT INTO `plan_actividad` (`id_actividad`, `id_plan`, `meta`, `actividad`, `tiempo`) VALUES
+(1, 1, 'Meta', 'Actividad', 'Feb');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `plan_detalle`
+--
+
+CREATE TABLE `plan_detalle` (
+  `id` int(11) NOT NULL,
+  `plan_id` int(11) NOT NULL,
+  `actividad_id` int(11) NOT NULL,
+  `meta_valor` varchar(120) DEFAULT NULL,
+  `meta_descripcion` text DEFAULT NULL,
+  `ponderacion` decimal(5,2) DEFAULT NULL,
+  `requiere_evidencia` tinyint(1) NOT NULL DEFAULT 0,
+  `creado_en` timestamp NOT NULL DEFAULT current_timestamp(),
+  `actualizado_en` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `plan_trabajo`
+--
+
+CREATE TABLE `plan_trabajo` (
+  `id_plan` int(11) NOT NULL,
+  `id_semillero` int(11) DEFAULT NULL,
+  `id_periodo` int(11) DEFAULT NULL,
+  `coordinador` varchar(150) DEFAULT NULL,
+  `lider` varchar(150) DEFAULT NULL,
+  `horario` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `plan_trabajo`
+--
+
+INSERT INTO `plan_trabajo` (`id_plan`, `id_semillero`, `id_periodo`, `coordinador`, `lider`, `horario`) VALUES
+(1, 1, 2, 'Frank Orduz', 'Camilo Perez', 'Viernes 6:00 - 8:00');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `practica`
+--
+
+CREATE TABLE `practica` (
+  `id` int(11) NOT NULL,
+  `cedula_estudiante` varchar(20) NOT NULL,
+  `nit_empresa` varchar(20) NOT NULL,
+  `cedula_tutor_academico` int(11) NOT NULL,
+  `cedula_tutor_empresarial` int(11) NOT NULL,
+  `periodo_id` int(11) NOT NULL,
+  `fecha_inicio` date DEFAULT NULL,
+  `fecha_fin` date DEFAULT NULL,
+  `estado` enum('asignada','en_curso','finalizada','cancelada') NOT NULL DEFAULT 'asignada',
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `producto_esperado`
+--
+
+CREATE TABLE `producto_esperado` (
+  `id_producto` int(11) NOT NULL,
+  `id_plan` int(11) DEFAULT NULL,
+  `actividad` varchar(255) DEFAULT NULL,
+  `indicador` varchar(255) DEFAULT NULL,
+  `descripcion` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `producto_esperado`
+--
+
+INSERT INTO `producto_esperado` (`id_producto`, `id_plan`, `actividad`, `indicador`, `descripcion`) VALUES
+(1, 1, 'Programacion', 'indicador alto', 'actividad realizada');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `programa`
+--
+
+CREATE TABLE `programa` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `facultad` varchar(100) DEFAULT NULL,
+  `codigo_snies` varchar(20) DEFAULT NULL,
+  `estado` varchar(30) DEFAULT 'Activo',
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `programa`
+--
+
+INSERT INTO `programa` (`id`, `nombre`, `facultad`, `codigo_snies`, `estado`, `activo`) VALUES
+(1, 'Psicología', 'Salud', NULL, 'Activo', 1),
+(2, 'Ingeniería de Sistemas', 'Ingeniería', NULL, 'Activo', 1),
+(3, 'Ingeniería Mecánica', 'Ingeniería', NULL, 'Activo', 1),
+(4, 'Derecho', 'Ciencias Jurídicas y Políticas', NULL, 'Activo', 1),
+(5, 'Trabajo Social', 'Ciencias Sociales y Humanas', NULL, 'Activo', 1),
+(6, 'Contaduría Pública', 'Ciencias Económicas', NULL, 'Activo', 1),
+(7, 'Administración de Empresas', 'Ciencias Económicas', NULL, 'Activo', 1),
+(8, 'Comercio y Negocios Internacionales', 'Ciencias Económicas', NULL, 'Activo', 1),
+(9, 'Ingeniería Multimedia', 'Ingeniería', NULL, 'Activo', 1),
+(10, 'Ingeniería Industrial', 'Ingeniería', NULL, 'Activo', 1),
+(11, 'Ciencias Básicas', 'Ciencias Básicas', NULL, 'Activo', 1),
+(12, 'Fisioterapia', 'Salud', NULL, 'Activo', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `seguimiento_historial`
+--
+
+CREATE TABLE `seguimiento_historial` (
+  `id` bigint(20) NOT NULL,
+  `seguimiento_id` int(11) NOT NULL,
+  `valor_avance` varchar(120) DEFAULT NULL,
+  `observaciones` text DEFAULT NULL,
+  `evidencia_url` varchar(255) DEFAULT NULL,
+  `evidencia_nombre` varchar(180) DEFAULT NULL,
+  `estado` enum('pendiente','en_progreso','cumplido','no_aplica') NOT NULL,
+  `cambiado_por_usuario_id` int(11) NOT NULL,
+  `cambiado_en` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `seguimiento_plan`
+--
+
+CREATE TABLE `seguimiento_plan` (
+  `id` int(11) NOT NULL,
+  `plan_detalle_id` int(11) NOT NULL,
+  `valor_avance` varchar(120) DEFAULT NULL,
+  `observaciones` text DEFAULT NULL,
+  `evidencia_url` varchar(255) DEFAULT NULL,
+  `evidencia_nombre` varchar(180) DEFAULT NULL,
+  `estado` enum('pendiente','en_progreso','cumplido','no_aplica') NOT NULL DEFAULT 'pendiente',
+  `actualizado_por_usuario_id` int(11) NOT NULL,
+  `fecha_actualizacion` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `semana_practica`
+--
+
+CREATE TABLE `semana_practica` (
+  `id` int(11) NOT NULL,
+  `practica_id` int(11) NOT NULL,
+  `numero_semana` varchar(10) NOT NULL,
+  `fecha_inicio` date NOT NULL,
+  `fecha_fin` date NOT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `semillero`
+--
+
+CREATE TABLE `semillero` (
+  `id_semillero` int(11) NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `acronimo` varchar(20) DEFAULT NULL,
+  `id_programa` int(11) DEFAULT NULL,
+  `id_grupo` int(11) DEFAULT NULL,
+  `id_coordinador` int(11) DEFAULT NULL,
+  `id_lider` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `semillero`
+--
+
+INSERT INTO `semillero` (`id_semillero`, `nombre`, `acronimo`, `id_programa`, `id_grupo`, `id_coordinador`, `id_lider`) VALUES
+(1, 'Psicojurídico', 'PSJ', 1, 1, 1, 1),
+(2, 'CreaSoft', 'CRSOFT', 2, NULL, 21, NULL),
+(3, 'Derechos Humanos y Garantías', 'DHG', 4, NULL, 32, NULL),
+(4, 'Holístico', 'HOLIS', 4, NULL, 33, NULL),
+(5, 'Sindeh', 'SINDEH', 4, NULL, 34, NULL),
+(6, 'Derecho del Trabajo y Protección Social', 'DTPS', 4, NULL, 35, NULL),
+(7, 'Constitucional', 'CONST', 4, NULL, 36, NULL),
+(8, 'Educa+', 'EDUCA', 1, NULL, 37, NULL),
+(9, 'Habitat', 'HABIT', 1, NULL, 8, NULL),
+(10, 'Siexp', 'SIEXP', 1, NULL, 9, NULL),
+(11, 'Psicoex', 'PSICX', 1, NULL, 10, NULL),
+(12, 'Psicost', 'PSCST', 1, NULL, 11, NULL),
+(13, 'Paz a la Paz', 'PAZ', 1, NULL, 12, NULL),
+(14, 'Salud y Familia', 'SALFAM', 5, NULL, 13, NULL),
+(15, 'GIDI', 'GIDI', 5, NULL, 14, NULL),
+(16, 'Jaime Garzón', 'JGARZ', 5, NULL, 15, NULL),
+(17, 'Fritsicop', 'FRITZ', 6, NULL, 16, NULL),
+(18, 'Rojo y Negro', 'ROJNG', 7, NULL, 17, NULL),
+(19, 'Cúcuta Global', 'CUCGL', 8, NULL, 18, NULL),
+(20, 'Real + Media', 'RMED', 9, NULL, 19, NULL),
+(21, 'SIR', 'SIR', 2, NULL, 22, NULL),
+(22, 'ADITIC', 'ADITIC', 2, NULL, 23, NULL),
+(23, 'Sigo', 'SIGO', 10, NULL, 24, NULL),
+(24, 'Simus', 'SIMUS', 3, NULL, 25, NULL),
+(25, 'Sipras', 'SIPRAS', 11, NULL, 26, NULL),
+(26, 'Kinesis', 'KINES', 12, NULL, 27, NULL),
+(27, 'Prueba', 'des', 6, 1, 38, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `semillero_estudiante`
+--
+
+CREATE TABLE `semillero_estudiante` (
+  `id` int(11) NOT NULL,
+  `id_semillero` int(11) DEFAULT NULL,
+  `cedula` varchar(20) DEFAULT NULL,
+  `id_periodo` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `semillero_estudiante`
+--
+
+INSERT INTO `semillero_estudiante` (`id`, `id_semillero`, `cedula`, `id_periodo`) VALUES
+(9, 1, '1003999315', 1),
+(8, 1, '1018728463', 1),
+(11, 1, '1037338124', 1),
+(10, 1, '1075329037', 1),
+(6, 1, '1093294421', 2),
+(48, 2, '1024941004', 1),
+(47, 2, '1063993471', 1),
+(49, 2, '1076460539', 1),
+(50, 2, '1088231132', 1),
+(65, 3, '1021367172', 1),
+(66, 3, '1026786211', 1),
+(68, 3, '1047130035', 1),
+(64, 3, '1055337219', 1),
+(63, 3, '1075146293', 1),
+(67, 3, '1088588154', 1),
+(69, 4, '1023966966', 1),
+(75, 4, '1025748341', 1),
+(71, 4, '1034188276', 1),
+(70, 4, '1046397338', 1),
+(73, 4, '1083638503', 1),
+(74, 4, '1089508850', 1),
+(72, 4, '1092188405', 1),
+(80, 5, '1030150759', 1),
+(76, 5, '1054502486', 1),
+(82, 5, '1066354180', 1),
+(79, 5, '1069182797', 1),
+(77, 5, '1077844239', 1),
+(81, 5, '1082043803', 1),
+(78, 5, '1090681152', 1),
+(84, 6, '1016288475', 1),
+(83, 6, '1023607110', 1),
+(85, 6, '1042587010', 1),
+(87, 6, '1065041510', 1),
+(86, 6, '1099811743', 1),
+(92, 7, '1000791358', 1),
+(88, 7, '1036468984', 1),
+(90, 7, '1044410148', 1),
+(89, 7, '1051410126', 1),
+(91, 7, '1052274692', 1),
+(93, 7, '1080967191', 1),
+(15, 8, '1006150444', 1),
+(14, 8, '1010576383', 1),
+(17, 8, '1028119557', 1),
+(12, 8, '1045176955', 1),
+(16, 8, '1051019678', 1),
+(13, 8, '1081030736', 1),
+(18, 8, '1097861742', 1),
+(24, 9, '1020514014', 1),
+(23, 9, '1029436733', 1),
+(20, 9, '1035935572', 1),
+(25, 9, '1051220073', 1),
+(22, 9, '1072340307', 1),
+(21, 9, '1086282117', 1),
+(19, 9, '1091887369', 1),
+(27, 10, '1000435578', 1),
+(31, 10, '1011496211', 1),
+(30, 10, '1048718453', 1),
+(29, 10, '1072394227', 1),
+(28, 10, '1085758349', 1),
+(26, 10, '1086028436', 1),
+(34, 11, '1016240908', 1),
+(36, 11, '1030728046', 1),
+(32, 11, '1035575298', 1),
+(35, 11, '1074346088', 1),
+(33, 11, '1095690391', 1),
+(42, 12, '1010117988', 1),
+(38, 12, '1032614537', 1),
+(39, 12, '1047553014', 1),
+(40, 12, '1054038913', 1),
+(41, 12, '1060211891', 1),
+(37, 12, '1089788677', 1),
+(44, 13, '1007869910', 1),
+(46, 13, '1029219319', 1),
+(43, 13, '1031726318', 1),
+(45, 13, '1038285503', 1),
+(96, 14, '1011267237', 1),
+(97, 14, '1034917589', 1),
+(98, 14, '1050885459', 1),
+(94, 14, '1052191530', 1),
+(95, 14, '1083517915', 1),
+(99, 15, '1006990811', 1),
+(102, 15, '1022520277', 1),
+(100, 15, '1026757737', 1),
+(103, 15, '1077669750', 1),
+(104, 15, '1079470029', 1),
+(101, 15, '1089853245', 1),
+(109, 16, '1036023439', 1),
+(107, 16, '1048612055', 1),
+(105, 16, '1075958181', 1),
+(106, 16, '1086911784', 1),
+(108, 16, '1087302916', 1),
+(113, 17, '1025643159', 1),
+(112, 17, '1037535126', 1),
+(111, 17, '1043622663', 1),
+(110, 17, '1076483924', 1),
+(119, 18, '1029042654', 1),
+(120, 18, '1030532273', 1),
+(115, 18, '1054277800', 1),
+(116, 18, '1074285882', 1),
+(114, 18, '1086691619', 1),
+(117, 18, '1094335593', 1),
+(118, 18, '1096809144', 1),
+(122, 19, '1001646234', 1),
+(121, 19, '1006109013', 1),
+(123, 19, '1024744872', 1),
+(125, 19, '1040780112', 1),
+(124, 19, '1066001106', 1),
+(126, 19, '1080010790', 1),
+(133, 20, '1008004482', 1),
+(131, 20, '1009553585', 1),
+(132, 20, '1015405014', 1),
+(127, 20, '1057556566', 1),
+(130, 20, '1063070585', 1),
+(129, 20, '1074087145', 1),
+(128, 20, '1083955206', 1),
+(52, 21, '1001250299', 1),
+(56, 21, '1014366125', 1),
+(51, 21, '1035650176', 1),
+(54, 21, '1038250360', 1),
+(53, 21, '1067898694', 1),
+(55, 21, '1089639081', 1),
+(58, 22, '1006818112', 1),
+(57, 22, '1027326368', 1),
+(62, 22, '1041373735', 1),
+(59, 22, '1044769200', 1),
+(61, 22, '1073227889', 1),
+(60, 22, '1094713081', 1),
+(135, 23, '1005350023', 1),
+(136, 23, '1012257687', 1),
+(137, 23, '1023513701', 1),
+(139, 23, '1044735895', 1),
+(138, 23, '1058503492', 1),
+(134, 23, '1093916665', 1),
+(141, 24, '1033876400', 1),
+(140, 24, '1038683937', 1),
+(142, 24, '1062005415', 1),
+(143, 24, '1066906611', 1),
+(146, 25, '1030158811', 1),
+(145, 25, '1032117961', 1),
+(144, 25, '1038658617', 1),
+(147, 25, '1068299645', 1),
+(154, 26, '1004968688', 1),
+(148, 26, '1019413516', 1),
+(153, 26, '1042704903', 1),
+(149, 26, '1045617282', 1),
+(151, 26, '1046321751', 1),
+(150, 26, '1077835998', 1),
+(152, 26, '1093616654', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tutor_academico`
+--
+
+CREATE TABLE `tutor_academico` (
+  `cedula` int(11) NOT NULL,
+  `nombres` varchar(80) NOT NULL,
+  `apellidos` varchar(80) NOT NULL,
+  `correo` varchar(120) DEFAULT NULL,
+  `telefono` varchar(20) DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tutor_empresarial`
+--
+
+CREATE TABLE `tutor_empresarial` (
+  `cedula` int(11) NOT NULL,
+  `nit` varchar(20) NOT NULL,
+  `nombres` varchar(80) NOT NULL,
+  `apellidos` varchar(80) NOT NULL,
+  `correo` varchar(120) DEFAULT NULL,
+  `telefono` varchar(20) DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `usuarios`
+--
+
+CREATE TABLE `usuarios` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `email` varchar(150) DEFAULT NULL,
+  `cedula` int(11) DEFAULT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `rol` enum('admin','coordinador','lider','estudiante','tutor_academico','tutor_empresarial','lider_practicas','docente','director_programa') DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `creado_en` timestamp NOT NULL DEFAULT current_timestamp(),
+  `id_programa` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `usuarios`
+--
+
+INSERT INTO `usuarios` (`id`, `nombre`, `email`, `cedula`, `password_hash`, `rol`, `activo`, `creado_en`, `id_programa`) VALUES
+(1, 'Frank Stewar Orduz Gualdron', 'frank.orduz@unisimon.edu.co', NULL, '$2b$12$9xDcUHcZ/oBL2HGemOV/WewToGYL7lLvxCpYo.uflwzanZ4NFeH/a', 'coordinador', 1, '2026-04-13 16:59:24', 1),
+(2, 'Laura Martínez', 'laura.martinez@universidad.edu.co', 1098765432, '123456', 'coordinador', 1, '2026-04-21 18:58:15', 1),
+(3, 'Administrador General', 'admin@uasd.edu.co', 123456789, 'admin123', 'admin', 1, '2026-04-22 11:40:47', 1),
+(5, 'Nidia', 'adminn@universidad.edu.co', 10000000, '4151ab7f13eb02ee74af0272447670701ffaff9cd5204e50a2d503b6649da0ed', 'admin', 1, '2026-04-22 11:44:03', 1),
+(7, 'Miguel Perez', 'Miguel@unisimon.edu.co', 123456789, '$2y$10$z/XwHm1kxSp1WhqxOi.khucB7CZSSmffwpf7bo643YXubHzfKto8O', 'coordinador', 0, '2026-04-22 12:09:16', 2),
+(8, 'Nidia Johana Bonilla Cruz', 'nidia.bonilla@unisimon.edu.co', NULL, '$2b$12$LH730Naj4m3tXew6QrD2EuFkS0eMgbJrg94TCAkT0Bltfld00k1UW', 'coordinador', 1, '2026-05-01 22:41:03', 1),
+(9, 'Irma Lizeth Nuvan Hurtado', 'irma.nuvan@unisimon.edu.co', NULL, '$2b$12$xCKQKnY79okOFJRccYeZye.fMUiXWRq6ZcuWAPJgay5nZBhbpV2Om', 'coordinador', 1, '2026-05-01 22:41:03', 1),
+(10, 'Edgar Alexis Diaz Camargo', 'edgara.diaz@unisimon.edu.co', NULL, '$2b$12$IJWY.uZer4wzjcNCyoFcUeW0qU3Br5t9o5L2NvjaDVyHc/pqnbnU2', 'coordinador', 1, '2026-05-01 22:41:03', 1),
+(11, 'Eliana Maria Ibanez Casadiegos', 'eliana.ibanezc@unisimon.edu.co', NULL, '$2b$12$LD.SkVfEpwRWumQ8z1MBbeGyVD.xee9n2uMFNCXFPTFhkIgx1OE3K', 'coordinador', 1, '2026-05-01 22:41:03', 1),
+(12, 'Franlet Rocio Araque Castellanos', 'franlet.araque@unisimon.edu.co', NULL, '$2b$12$YjYwOg43gzk9OoOiscfLkOY.5YJo.1SWHG0e9T20m98op8rbq61qG', 'coordinador', 1, '2026-05-01 22:41:03', 1),
+(13, 'Myriam Teresa Carreño Paredes', 'myriam.carreno@unisimon.edu.co', NULL, '$2b$12$31i/cQnnKoUJs0Pa9Vf5FuWiemLEWFpYlmA4C2j2adnI6vWP6V9.e', 'coordinador', 1, '2026-05-01 22:41:03', 5),
+(14, 'Yurany Ayala Andrade', 'yurany.ayala@unisimon.edu.co', NULL, '$2b$12$z5QZEqltEg1iHFksotdymuhKZYotkiAx1jAHC0r4HgblNVUSuOLey', 'coordinador', 1, '2026-05-01 22:41:03', 5),
+(15, 'Magali Alba Nino', 'magali.alba@unisimon.edu.co', NULL, '$2b$12$wsUl1gPQo3C.nV0r7SKrBOnNfTCtLHIuDWOTSjRTvL/07zqILY4Kq', 'coordinador', 1, '2026-05-01 22:41:03', 5),
+(16, 'Luis Arnulfo Suarez Espitia', 'luis.suareze@unisimon.edu.co', NULL, '$2b$12$JrTi0aOGyKDUJ2urRofcOuAmyiox4tWEyhj.Dx9dWsGsGcJk5vU3q', 'coordinador', 1, '2026-05-01 22:41:03', 6),
+(17, 'Raquel Rivera Ortega', 'raquel.rivera@unisimon.edu.co', NULL, '$2b$12$7SRszjcqvymNTc5fmtup3OqgO4/GwWHDlSZYNroPXoxfYC54R3PI6', 'coordinador', 1, '2026-05-01 22:41:03', 7),
+(18, 'Luis Eduardo Rodriguez Arenas', 'luis.rodrigueza@unisimon.edu.co', NULL, '$2b$12$MVwWDBtQUA2MHQsa3fYzQOTxXvrQ69Mz5ufgO/w0/WZgZPgeo6E7W', 'coordinador', 1, '2026-05-01 22:41:03', 8),
+(19, 'Miguel Eduardo Posada Haddad', 'miguel.posadah@unisimon.edu.co', NULL, '$2b$12$EqggAHUrGBbUif2RnfFpIu0koxJB0GmjTSAUQw.YQHuQewY6CnPpK', 'coordinador', 1, '2026-05-01 22:41:03', 9),
+(20, 'Raul Eduardo Rodriguez Ibañez', 'raul.rodriguez@unisimon.edu.co', NULL, '$2b$12$u3Ihd4BPmYGtKFwdBrojvOKdmoXA/Xc0VJi6P9IKuYvVu8BQGhJFe', 'coordinador', 1, '2026-05-01 22:41:03', 9),
+(21, 'Miguel Angel Perez Villamizar', 'miguel.perezv@unisimon.edu.co', NULL, '$2b$12$A5HjGTVzaQz1cusn6.uu7u5wsXxe7MmN5R/V.COBZGJMsyWJA573i', 'coordinador', 1, '2026-05-01 22:41:03', 2),
+(22, 'Anderson Smith Flórez Fuentes', 'anderson.florez@unisimon.edu.co', NULL, '$2b$12$OnKO8hMxt5xByP7RhRHwMua6ebwYqAhhYhmTY5nK1n5rFUjiUGmN6', 'coordinador', 1, '2026-05-01 22:41:03', 2),
+(23, 'Mary Carlota Bernal Jiménez', 'mary.bernal@unisimon.edu.co', NULL, '$2b$12$09xt7FDe68IWZt1HGD7qn.85MwTnM/FyMgBdWKWo3C/j0kRtfWucu', 'coordinador', 1, '2026-05-01 22:41:03', 2),
+(24, 'Juan Ernesto Perez Perez', 'juan.perezp@unisimon.edu.co', NULL, '$2b$12$X.S3SU3HFS42LDXlzNVdG.xcEhck4voDSnqo1IDMkYWogJuDuCdMy', 'coordinador', 1, '2026-05-01 22:41:03', 10),
+(25, 'Fabian Eduardo Basto Camacho', 'fabian.bastoc@unisimon.edu.co', NULL, '$2b$12$UsHh37qiNce.aRCNy8GvveXFT7k8mA34Yt4K4ldhwDegzLaAASi3q', 'coordinador', 1, '2026-05-01 22:41:03', 3),
+(26, 'Andres Chamorro Agudelo', 'andres.chamorroa@unisimon.edu.co', NULL, '$2b$12$lOnRuS4P83.Gt3lj4wrpc.NxixfMOX6V3HU9.gTqXEaCo2hpktgU.', 'coordinador', 1, '2026-05-01 22:41:03', 11),
+(27, 'Karen Soraima Mendoza Torres', 'karen.mendozat@unisimon.edu.co', NULL, '$2b$12$sprE7RP0zPlt.jQv4b1DTO.zeujaQrNEnIDwEQ5K4lHVvtPxpARM6', 'coordinador', 1, '2026-05-01 22:41:03', 12),
+(32, 'Juan Pablo Jaimes Villamizar', 'juan.jaimes@unisimon.edu.co', NULL, '$2b$12$gyVRRztmZ.ff8mv2NXgEAuZRN4i4VCDdp8Jf0GaepSko9k/OMK6hW', 'coordinador', 1, '2026-05-01 22:41:03', 4),
+(33, 'Maximo Vicuña Delarosa', 'maximo.vicuna@unisimon.edu.co', NULL, '$2b$12$nIzx/lutVoHA.TujVgo1AuZm8fW1p5thek4NNLN1PS9ykEKGN5ib6', 'coordinador', 1, '2026-05-01 22:41:03', 4),
+(34, 'Nahin Numa San Juan', 'nahin.numa@unisimon.edu.co', NULL, '$2b$12$8VPlNUU0g1QYt2yksRSwD.AAHbnmB4AbKoJ97/PAYm/xG7zQB5b2.', 'coordinador', 1, '2026-05-01 22:41:03', 4),
+(35, 'Jesus Manuel Rueda Lazaro', 'jesus.ruedal@unisimon.edu.co', NULL, '$2b$12$XtAK4Tb20W8G2.uSpRTQgeekAcY/aKe7Pnn7AmHqonS0j2c6ySpb2', 'coordinador', 1, '2026-05-01 22:41:03', 4),
+(36, 'Yury Tenorio Melenje', 'yury.tenorio@unisimon.edu.co', NULL, '$2b$12$fNSxKKu75wNlOQ5OQYc0fe3mMxtJEmhWkbpOc6D.gxBLhhPBu6Dma', 'coordinador', 1, '2026-05-01 22:41:03', 4),
+(37, 'Maria Judith Bautista Sandoval', 'mariaj.bautista@unisimon.edu.co', NULL, '$2b$12$IEBg2NgiwSet7QqUQGQhNuPJK8Dkms40BLeMu22TgIn6ImW.CmmUe', 'coordinador', 1, '2026-05-01 22:41:03', 1),
+(38, 'Prueba 1', 'prueba@unisimon.edu.co', NULL, '$2y$10$LngHcLjsOFYMQQImIhrEE.9eNoq7AHWvcz3CUpvyOVKGNQgzWA0YS', 'coordinador', 1, '2026-05-01 23:19:43', 6);
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `actividades_plan`
+--
+ALTER TABLE `actividades_plan`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_act_categoria_nombre` (`categoria_id`,`nombre`),
+  ADD KEY `idx_act_orden` (`orden`),
+  ADD KEY `idx_act_activo` (`activo`);
+
+--
+-- Indices de la tabla `actividad_adicional`
+--
+ALTER TABLE `actividad_adicional`
+  ADD PRIMARY KEY (`id_adicional`),
+  ADD KEY `id_plan` (`id_plan`);
+
+--
+-- Indices de la tabla `asistencia_registro`
+--
+ALTER TABLE `asistencia_registro`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_reunion` (`id_reunion`),
+  ADD KEY `cedula_estudiante` (`cedula_estudiante`),
+  ADD KEY `practica_id` (`practica_id`),
+  ADD KEY `semana_id` (`semana_id`),
+  ADD KEY `creado_por_usuario_id` (`creado_por_usuario_id`),
+  ADD KEY `firmado_empresarial_por_usuario_id` (`firmado_empresarial_por_usuario_id`),
+  ADD KEY `firmado_academico_por_usuario_id` (`firmado_academico_por_usuario_id`);
+
+--
+-- Indices de la tabla `categorias_plan`
+--
+ALTER TABLE `categorias_plan`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_cat_nombre` (`nombre`);
+
+--
+-- Indices de la tabla `director_programa_programa`
+--
+ALTER TABLE `director_programa_programa`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_director_programa` (`director_usuario_id`,`programa_id`),
+  ADD KEY `idx_dpp_programa` (`programa_id`);
+
+--
+-- Indices de la tabla `docente`
+--
+ALTER TABLE `docente`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_docente_usuario` (`usuario_id`),
+  ADD UNIQUE KEY `uq_docente_cedula` (`cedula`),
+  ADD KEY `idx_docente_programa` (`programa_id`);
+
+--
+-- Indices de la tabla `empresa`
+--
+ALTER TABLE `empresa`
+  ADD PRIMARY KEY (`nit`);
+
+--
+-- Indices de la tabla `encuentro`
+--
+ALTER TABLE `encuentro`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_semillero` (`id_semillero`),
+  ADD KEY `id_periodo` (`id_periodo`),
+  ADD KEY `semana_id` (`semana_id`),
+  ADD KEY `firmado_por_usuario_id` (`firmado_por_usuario_id`);
+
+--
+-- Indices de la tabla `estudiante`
+--
+ALTER TABLE `estudiante`
+  ADD PRIMARY KEY (`cedula`),
+  ADD KEY `fk_estudiante_programa` (`programa_id`);
+
+--
+-- Indices de la tabla `evidencia`
+--
+ALTER TABLE `evidencia`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_informe` (`id_informe`);
+
+--
+-- Indices de la tabla `grupo_investigacion`
+--
+ALTER TABLE `grupo_investigacion`
+  ADD PRIMARY KEY (`id_grupo`);
+
+--
+-- Indices de la tabla `informe_componente`
+--
+ALTER TABLE `informe_componente`
+  ADD PRIMARY KEY (`id_componente`),
+  ADD KEY `id_informe` (`id_informe`);
+
+--
+-- Indices de la tabla `informe_estudiante`
+--
+ALTER TABLE `informe_estudiante`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_informe_estudiante` (`id_informe`,`cedula`),
+  ADD KEY `fk_ie_estudiante` (`cedula`);
+
+--
+-- Indices de la tabla `informe_final`
+--
+ALTER TABLE `informe_final`
+  ADD PRIMARY KEY (`id_informe`),
+  ADD KEY `id_semillero` (`id_semillero`),
+  ADD KEY `id_periodo` (`id_periodo`),
+  ADD KEY `if_fk_programa` (`id_programa`),
+  ADD KEY `if_fk_grupo` (`id_grupo`);
+
+--
+-- Indices de la tabla `periodo`
+--
+ALTER TABLE `periodo`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nombre` (`nombre`);
+
+--
+-- Indices de la tabla `planes_trabajo_docente`
+--
+ALTER TABLE `planes_trabajo_docente`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_plan_docente_periodo` (`docente_id`,`periodo_id`),
+  ADD KEY `idx_plan_periodo` (`periodo_id`),
+  ADD KEY `fk_plan_creado_por` (`creado_por_usuario_id`);
+
+--
+-- Indices de la tabla `plan_actividad`
+--
+ALTER TABLE `plan_actividad`
+  ADD PRIMARY KEY (`id_actividad`),
+  ADD KEY `id_plan` (`id_plan`);
+
+--
+-- Indices de la tabla `plan_detalle`
+--
+ALTER TABLE `plan_detalle`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_detalle_plan_actividad` (`plan_id`,`actividad_id`),
+  ADD KEY `idx_detalle_act` (`actividad_id`);
+
+--
+-- Indices de la tabla `plan_trabajo`
+--
+ALTER TABLE `plan_trabajo`
+  ADD PRIMARY KEY (`id_plan`),
+  ADD KEY `id_semillero` (`id_semillero`),
+  ADD KEY `id_periodo` (`id_periodo`);
+
+--
+-- Indices de la tabla `practica`
+--
+ALTER TABLE `practica`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_practica_estudiante_periodo` (`cedula_estudiante`,`periodo_id`),
+  ADD KEY `fk_practica_periodo` (`periodo_id`),
+  ADD KEY `fk_practica_tutor_academico` (`cedula_tutor_academico`),
+  ADD KEY `fk_practica_tutor_empresarial` (`cedula_tutor_empresarial`),
+  ADD KEY `fk_practica_empresa` (`nit_empresa`);
+
+--
+-- Indices de la tabla `producto_esperado`
+--
+ALTER TABLE `producto_esperado`
+  ADD PRIMARY KEY (`id_producto`),
+  ADD KEY `id_plan` (`id_plan`);
+
+--
+-- Indices de la tabla `programa`
+--
+ALTER TABLE `programa`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nombre` (`nombre`);
+
+--
+-- Indices de la tabla `seguimiento_historial`
+--
+ALTER TABLE `seguimiento_historial`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_hist_seguimiento` (`seguimiento_id`),
+  ADD KEY `fk_hist_usuario` (`cambiado_por_usuario_id`);
+
+--
+-- Indices de la tabla `seguimiento_plan`
+--
+ALTER TABLE `seguimiento_plan`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_seg_detalle` (`plan_detalle_id`),
+  ADD KEY `fk_seg_usuario` (`actualizado_por_usuario_id`);
+
+--
+-- Indices de la tabla `semana_practica`
+--
+ALTER TABLE `semana_practica`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_semana_practica` (`practica_id`,`numero_semana`);
+
+--
+-- Indices de la tabla `semillero`
+--
+ALTER TABLE `semillero`
+  ADD PRIMARY KEY (`id_semillero`),
+  ADD KEY `id_programa` (`id_programa`),
+  ADD KEY `id_grupo` (`id_grupo`),
+  ADD KEY `id_coordinador` (`id_coordinador`),
+  ADD KEY `id_lider` (`id_lider`);
+
+--
+-- Indices de la tabla `semillero_estudiante`
+--
+ALTER TABLE `semillero_estudiante`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_semillero_estudiante` (`id_semillero`,`cedula`,`id_periodo`),
+  ADD KEY `cedula` (`cedula`),
+  ADD KEY `id_periodo` (`id_periodo`);
+
+--
+-- Indices de la tabla `tutor_academico`
+--
+ALTER TABLE `tutor_academico`
+  ADD PRIMARY KEY (`cedula`);
+
+--
+-- Indices de la tabla `tutor_empresarial`
+--
+ALTER TABLE `tutor_empresarial`
+  ADD PRIMARY KEY (`cedula`),
+  ADD KEY `fk_tutor_emp_empresa` (`nit`);
+
+--
+-- Indices de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD KEY `id_programa` (`id_programa`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `actividades_plan`
+--
+ALTER TABLE `actividades_plan`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT de la tabla `actividad_adicional`
+--
+ALTER TABLE `actividad_adicional`
+  MODIFY `id_adicional` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `asistencia_registro`
+--
+ALTER TABLE `asistencia_registro`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+
+--
+-- AUTO_INCREMENT de la tabla `categorias_plan`
+--
+ALTER TABLE `categorias_plan`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT de la tabla `director_programa_programa`
+--
+ALTER TABLE `director_programa_programa`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `docente`
+--
+ALTER TABLE `docente`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=82;
+
+--
+-- AUTO_INCREMENT de la tabla `encuentro`
+--
+ALTER TABLE `encuentro`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT de la tabla `evidencia`
+--
+ALTER TABLE `evidencia`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT de la tabla `grupo_investigacion`
+--
+ALTER TABLE `grupo_investigacion`
+  MODIFY `id_grupo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `informe_componente`
+--
+ALTER TABLE `informe_componente`
+  MODIFY `id_componente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT de la tabla `informe_estudiante`
+--
+ALTER TABLE `informe_estudiante`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `informe_final`
+--
+ALTER TABLE `informe_final`
+  MODIFY `id_informe` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT de la tabla `periodo`
+--
+ALTER TABLE `periodo`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT de la tabla `planes_trabajo_docente`
+--
+ALTER TABLE `planes_trabajo_docente`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `plan_actividad`
+--
+ALTER TABLE `plan_actividad`
+  MODIFY `id_actividad` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `plan_detalle`
+--
+ALTER TABLE `plan_detalle`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `plan_trabajo`
+--
+ALTER TABLE `plan_trabajo`
+  MODIFY `id_plan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `practica`
+--
+ALTER TABLE `practica`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `producto_esperado`
+--
+ALTER TABLE `producto_esperado`
+  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `programa`
+--
+ALTER TABLE `programa`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT de la tabla `seguimiento_historial`
+--
+ALTER TABLE `seguimiento_historial`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `seguimiento_plan`
+--
+ALTER TABLE `seguimiento_plan`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `semana_practica`
+--
+ALTER TABLE `semana_practica`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `semillero`
+--
+ALTER TABLE `semillero`
+  MODIFY `id_semillero` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+
+--
+-- AUTO_INCREMENT de la tabla `semillero_estudiante`
+--
+ALTER TABLE `semillero_estudiante`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=155;
+
+--
+-- AUTO_INCREMENT de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
+
+--
+-- Restricciones para tablas volcadas
+--
+
+--
+-- Filtros para la tabla `actividades_plan`
+--
+ALTER TABLE `actividades_plan`
+  ADD CONSTRAINT `fk_act_categoria` FOREIGN KEY (`categoria_id`) REFERENCES `categorias_plan` (`id`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `actividad_adicional`
+--
+ALTER TABLE `actividad_adicional`
+  ADD CONSTRAINT `actividad_adicional_ibfk_1` FOREIGN KEY (`id_plan`) REFERENCES `plan_trabajo` (`id_plan`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `asistencia_registro`
+--
+ALTER TABLE `asistencia_registro`
+  ADD CONSTRAINT `asistencia_ibfk_1` FOREIGN KEY (`id_reunion`) REFERENCES `encuentro` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `asistencia_ibfk_2` FOREIGN KEY (`cedula_estudiante`) REFERENCES `estudiante` (`cedula`),
+  ADD CONSTRAINT `fk_asist_creado_por` FOREIGN KEY (`creado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_asist_firmado_acad` FOREIGN KEY (`firmado_academico_por_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_asist_firmado_emp` FOREIGN KEY (`firmado_empresarial_por_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_asist_practica` FOREIGN KEY (`practica_id`) REFERENCES `practica` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `director_programa_programa`
+--
+ALTER TABLE `director_programa_programa`
+  ADD CONSTRAINT `fk_dpp_director_usuario` FOREIGN KEY (`director_usuario_id`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_dpp_programa` FOREIGN KEY (`programa_id`) REFERENCES `programa` (`id`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `docente`
+--
+ALTER TABLE `docente`
+  ADD CONSTRAINT `fk_docente_programa` FOREIGN KEY (`programa_id`) REFERENCES `programa` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_docente_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `encuentro`
+--
+ALTER TABLE `encuentro`
+  ADD CONSTRAINT `fk_reunion_firmado_por` FOREIGN KEY (`firmado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `reunion_ibfk_1` FOREIGN KEY (`id_semillero`) REFERENCES `semillero` (`id_semillero`),
+  ADD CONSTRAINT `reunion_ibfk_2` FOREIGN KEY (`id_periodo`) REFERENCES `periodo` (`id`),
+  ADD CONSTRAINT `reunion_ibfk_3` FOREIGN KEY (`semana_id`) REFERENCES `semana_practica` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `estudiante`
+--
+ALTER TABLE `estudiante`
+  ADD CONSTRAINT `fk_estudiante_programa` FOREIGN KEY (`programa_id`) REFERENCES `programa` (`id`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `evidencia`
+--
+ALTER TABLE `evidencia`
+  ADD CONSTRAINT `evidencia_ibfk_1` FOREIGN KEY (`id_informe`) REFERENCES `informe_final` (`id_informe`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `informe_componente`
+--
+ALTER TABLE `informe_componente`
+  ADD CONSTRAINT `informe_componente_ibfk_1` FOREIGN KEY (`id_informe`) REFERENCES `informe_final` (`id_informe`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `informe_estudiante`
+--
+ALTER TABLE `informe_estudiante`
+  ADD CONSTRAINT `fk_ie_estudiante` FOREIGN KEY (`cedula`) REFERENCES `estudiante` (`cedula`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_ie_informe` FOREIGN KEY (`id_informe`) REFERENCES `informe_final` (`id_informe`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `informe_final`
+--
+ALTER TABLE `informe_final`
+  ADD CONSTRAINT `if_fk_grupo` FOREIGN KEY (`id_grupo`) REFERENCES `grupo_investigacion` (`id_grupo`),
+  ADD CONSTRAINT `if_fk_programa` FOREIGN KEY (`id_programa`) REFERENCES `programa` (`id`),
+  ADD CONSTRAINT `informe_final_ibfk_1` FOREIGN KEY (`id_semillero`) REFERENCES `semillero` (`id_semillero`),
+  ADD CONSTRAINT `informe_final_ibfk_2` FOREIGN KEY (`id_periodo`) REFERENCES `periodo` (`id`);
+
+--
+-- Filtros para la tabla `planes_trabajo_docente`
+--
+ALTER TABLE `planes_trabajo_docente`
+  ADD CONSTRAINT `fk_plan_creado_por` FOREIGN KEY (`creado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_plan_docente` FOREIGN KEY (`docente_id`) REFERENCES `docente` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_plan_periodo_doc` FOREIGN KEY (`periodo_id`) REFERENCES `periodo` (`id`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `plan_actividad`
+--
+ALTER TABLE `plan_actividad`
+  ADD CONSTRAINT `plan_actividad_ibfk_1` FOREIGN KEY (`id_plan`) REFERENCES `plan_trabajo` (`id_plan`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `plan_detalle`
+--
+ALTER TABLE `plan_detalle`
+  ADD CONSTRAINT `fk_detalle_actividad` FOREIGN KEY (`actividad_id`) REFERENCES `actividades_plan` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_detalle_plan` FOREIGN KEY (`plan_id`) REFERENCES `planes_trabajo_docente` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `plan_trabajo`
+--
+ALTER TABLE `plan_trabajo`
+  ADD CONSTRAINT `plan_trabajo_ibfk_1` FOREIGN KEY (`id_semillero`) REFERENCES `semillero` (`id_semillero`),
+  ADD CONSTRAINT `plan_trabajo_ibfk_2` FOREIGN KEY (`id_periodo`) REFERENCES `periodo` (`id`);
+
+--
+-- Filtros para la tabla `practica`
+--
+ALTER TABLE `practica`
+  ADD CONSTRAINT `fk_practica_empresa` FOREIGN KEY (`nit_empresa`) REFERENCES `empresa` (`nit`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_practica_estudiante` FOREIGN KEY (`cedula_estudiante`) REFERENCES `estudiante` (`cedula`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_practica_periodo` FOREIGN KEY (`periodo_id`) REFERENCES `periodo` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_practica_tutor_academico` FOREIGN KEY (`cedula_tutor_academico`) REFERENCES `tutor_academico` (`cedula`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_practica_tutor_empresarial` FOREIGN KEY (`cedula_tutor_empresarial`) REFERENCES `tutor_empresarial` (`cedula`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `producto_esperado`
+--
+ALTER TABLE `producto_esperado`
+  ADD CONSTRAINT `producto_esperado_ibfk_1` FOREIGN KEY (`id_plan`) REFERENCES `plan_trabajo` (`id_plan`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `seguimiento_historial`
+--
+ALTER TABLE `seguimiento_historial`
+  ADD CONSTRAINT `fk_hist_seguimiento` FOREIGN KEY (`seguimiento_id`) REFERENCES `seguimiento_plan` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_hist_usuario` FOREIGN KEY (`cambiado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `seguimiento_plan`
+--
+ALTER TABLE `seguimiento_plan`
+  ADD CONSTRAINT `fk_seg_detalle` FOREIGN KEY (`plan_detalle_id`) REFERENCES `plan_detalle` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_seg_usuario` FOREIGN KEY (`actualizado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `semana_practica`
+--
+ALTER TABLE `semana_practica`
+  ADD CONSTRAINT `fk_semana_practica` FOREIGN KEY (`practica_id`) REFERENCES `practica` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `semillero`
+--
+ALTER TABLE `semillero`
+  ADD CONSTRAINT `semillero_ibfk_1` FOREIGN KEY (`id_programa`) REFERENCES `programa` (`id`),
+  ADD CONSTRAINT `semillero_ibfk_2` FOREIGN KEY (`id_grupo`) REFERENCES `grupo_investigacion` (`id_grupo`),
+  ADD CONSTRAINT `semillero_ibfk_3` FOREIGN KEY (`id_coordinador`) REFERENCES `usuarios` (`id`),
+  ADD CONSTRAINT `semillero_ibfk_4` FOREIGN KEY (`id_lider`) REFERENCES `usuarios` (`id`);
+
+--
+-- Filtros para la tabla `semillero_estudiante`
+--
+ALTER TABLE `semillero_estudiante`
+  ADD CONSTRAINT `semillero_estudiante_ibfk_1` FOREIGN KEY (`id_semillero`) REFERENCES `semillero` (`id_semillero`),
+  ADD CONSTRAINT `semillero_estudiante_ibfk_2` FOREIGN KEY (`cedula`) REFERENCES `estudiante` (`cedula`),
+  ADD CONSTRAINT `semillero_estudiante_ibfk_3` FOREIGN KEY (`id_periodo`) REFERENCES `periodo` (`id`);
+
+--
+-- Filtros para la tabla `tutor_empresarial`
+--
+ALTER TABLE `tutor_empresarial`
+  ADD CONSTRAINT `fk_tutor_emp_empresa` FOREIGN KEY (`nit`) REFERENCES `empresa` (`nit`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  ADD CONSTRAINT `usuarios_ibfk_1` FOREIGN KEY (`id_programa`) REFERENCES `programa` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
